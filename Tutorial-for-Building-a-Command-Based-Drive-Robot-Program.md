@@ -19,4 +19,15 @@ Following the steps in this section will result in a basic command-based robot p
  1. For the *Create New Robot Java Project* dialog, fill in the *Project Name* as desired (e.g., CommandBasedDrive),
     and click **Finish**.
 
-Once complete, the new project will be created and available in the Package Explorer with the project name specified in the last step. 
+Once complete, the new project will be created and available in the Package Explorer with the project name specified in the last step.
+
+### Review the project
+Under the *src* folder in the project, you should see the following Java packages and classes.  Note that all the examples assume your team number is 3335.  The team package name will change according to your FRC team number.
+* **org.usfirst.frc.team3335.robot**
+  * **OI.java** - operator interface to bind joystick controls to commands that control the robot
+  * **Robot.java** - main class for the robot; every robot has one of these
+  * **RobotMap.java** - maps ports, sensors, and actuators to variables; provides a single place for magic numbers
+* **org.usfirst.frc.team3335.robot.commands**
+  * **ExampleCommand.java** - example command class; initial version does not do anything
+* **org.usfirst.frc.team3335.robot.subsystems**
+  * **ExampleSubsystem.java** - example subsystem class; initial version does not control any hardware
