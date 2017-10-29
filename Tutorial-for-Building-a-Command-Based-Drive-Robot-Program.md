@@ -8,8 +8,8 @@ The robot is assumed to be built with either a basic 2-motor or 4-motor drive, a
 1. [Review the project](#review-the-project)
 1. [Create a drivetrain subsystem](#create-a-drivetrain-subsystem)
 1. [Create a joystick drive command](#create-a-joystick-drive-command)
-1. [Add a joystick to the operator interface[)#add-a-joystick-to-the-operator-interface)
-1. Set the default command for the drivetrain subsystem
+1. [Add a joystick to the operator interface](#add-a-joystick-to-the-operator-interface)
+1. [Set the default command for the drivetrain subsystem](#set-the-default-command-for-the-drivetrain-subsystem)
 1. Using the robot map
 1. Logging information to the SmartDashboard
 1. Adding an autonomous command
@@ -69,7 +69,8 @@ For the first step, we will create a subsystem for the drivetrain.
 1. Define two or four motor controllers for the drivetrain, depending on your robot.  Here, we assume Talon
    motor controllers connected via PWM.  These are field variables that should be defined on the lines above
    the constructor.  If you see an error in the class after inserting these statements, click on the error
-   symbol and choose to import the missing class, such as the `Talon` class.
+   symbol and choose to import the missing class, such as the `Talon` class.  Also, the port numbers used here
+   (1, 2, 3, and 4) will need to be changed to match the port numbers for your robot.
    * For two motor controllers:
     ```java
     private final Talon leftController = new Talon(1);
@@ -169,3 +170,17 @@ access the joystick.  This will fix the error in the `DriveWithJoystick` class i
     }
     ```
 1. Be sure to save the file before moving on to the next section.
+
+### Set the default command for the drivetrain subsystem
+The final step to getting a basic working robot is to set the default command for the drivetrain subsystem.  Once
+this is complete, the robot program will be ready to deploy to the RoboRio, save for any motor controller or joystick port number changes.
+
+1. In the `Drivetrain` class, edit the `initDefaultCommand` method to set the default command to the
+   `DriveWithJoystick` command.
+    ```java
+    public void initDefaultCommand() {
+        // Set the default command for a subsystem here.
+        setDefaultCommand(new DriveWithJoystick());
+    }
+    ```
+1. Be sure to save the file before moving on to the next section or attempting to deploy the code to the RoboRio.
