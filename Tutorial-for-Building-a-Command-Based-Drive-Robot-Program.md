@@ -7,7 +7,7 @@ The robot is assumed to be built with either a basic 2-motor or 4-motor drive, a
 1. [Create a project](#create-a-project)
 1. [Review the project](#review-the-project)
 1. [Create a drivetrain subsystem](#create-a-drivetrain-subsystem)
-1. Create a joystick drive command
+1. [Create a joystick drive command](#create-a-joystick-drive-command)
 1. Add a joystick to the operator interface
 1. Set the default command for the drivetrain subsystem
 1. Using the robot map
@@ -103,6 +103,44 @@ For the first step, we will create a subsystem for the drivetrain.
 1. Create the `drive` method for performing arcade-style driving with a joystick:
     ```java
     public void drive(Joystick stick) {
-        drivetrain.arcadeDrive(stick);
+        drivetrain.arcadeDrive(stick, true); // Setting the second argument to true squares the input values,
+                                             // which decreases sensitivity for small movements of the joystick
     }
     ```
+1. Be sure to save the file before moving on to the next step.
+
+### Create a joystick drive command
+Now that we have a drivetrain subsystem, we will create a command to control the drivetrain with a joystick.
+
+1. As for the subsystem, we will start off with refactoring.  This time, we will rename `ExampleCommand` to
+   `DriveWithJoystick`.
+   1. Right-click on **ExampleCommand.java**, select *Refactor*, then *Rename...*.
+   1. In the dialog, change `ExampleCommand` to `DriveWithJoystick`.
+   1. Click **Next>** to review the changes, then **Finish** to complete the refactoring.
+1. Edit the `Robot` class to refactor `exampleSubsystem` to `drivetrain`:
+   1. In the `Robot` class, find the `exampleSubsystem` variable:
+    ```java
+    public static final Drivetrain exampleSubsystem = new Drivetrain();
+    ```
+   1. Right-click on `exampleSubsystem, select *Refactor*, then *Rename...*.
+   1. The message *Press enter to refactor* will appear.  Replace `exampleSubsystem` with `drivetrain` and
+      hit the *Enter* key.  You should now have the following:
+    ```java
+    public static final Drivetrain drivetrain = new Drivetrain();
+    ```
+   1. Be sure to save the file before moving on to the next step.
+1. Open up the `DriveWithJoystick` class for editing.
+1. Check that the constructor has a line `requires(Robot.drivetrain);`, which declares that this command
+   requires the use of the drivetrain subsystem.  If the line refers to `Robot.exampleSubsystem`, then
+   change it to `Robot.drivetrain`.
+1. This command is quite simple, and we just need to call the drivetrain `drive` method in the `execute` method:
+    ```java
+    // Called repeatedly when this Command is scheduled to run
+    @Override
+    protected void execute() {
+        Robot.drivetrain.drive(Robot.oi.getJoystick());
+    }
+    ```
+    This will temporarily cause an error in the `DriveWithJoystick` class that we will fix in the next section.
+1. Be sure to save the file before moving on to the next step.
+
