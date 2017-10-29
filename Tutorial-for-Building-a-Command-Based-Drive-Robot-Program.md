@@ -52,12 +52,12 @@ Under the *src* folder in the project, you should see the following Java package
 For the first step, we will create a subsystem for the drivetrain.
 
 1. To start off, we will rename `ExampleSubsystem` to `Drivetrain`.
-  1. Right-click on **ExampleSubsystem.java**, select *Refactor*, then *Rename...*.
-  1. In the dialog, change `ExampleSubsystem` to `Drivetrain`.
-  1. Click **Next>** to review the changes, then **Finish** to complete the refactoring.
+   1. Right-click on **ExampleSubsystem.java**, select *Refactor*, then *Rename...*.
+   1. In the dialog, change `ExampleSubsystem` to `Drivetrain`.
+   1. Click **Next>** to review the changes, then **Finish** to complete the refactoring.
 1. Open up the `Drivetrain` class for editing.
 1. First, create the constructor after the class declaration:
-```java
+    ```java
     public class Drivetrain extends Subsystem {
         // Put methods for controlling this subsystem
         // here. Call these from Commands.
@@ -65,27 +65,44 @@ For the first step, we will create a subsystem for the drivetrain.
         public Drivetrain() {
             super();
         }
-```
+    ```
 1. Define two or four motor controllers for the drivetrain, depending on your robot.  Here, we assume Talon
    motor controllers connected via PWM.  These are field variables that should be defined on the lines above
-   the constructor.
+   the constructor.  If you see an error in the class after inserting these statements, click on the error
+   symbol and choose to import the missing class, such as the `Talon` class.
    * For two motor controllers:
-```java
-    Talon leftController = new Talon(1);
-    Talon rightController = new Talon(2);
-```
+    ```java
+    private final Talon leftController = new Talon(1);
+    private final Talon rightController = new Talon(2);
+    ```
    * For four motor controllers:
-```java
-    Talon frontLeftController = new Talon(1);
-    Talon rearLeftController = new Talon(2);
-    Talon frontRightController = new Talon(3);
-    Talon rearRightController = new Talon(4);
-```
-   * If the Talon motor controllers are connected via the CAN bus instead of PWM, instead define each motor
+    ```java
+    private final Talon frontLeftController = new Talon(1);
+    private final Talon rearLeftController = new Talon(2);
+    private final Talon frontRightController = new Talon(3);
+    private final Talon rearRightController = new Talon(4);
+    ```
+   * If the Talon motor controllers are connected via the CAN bus instead of PWM, define each motor
       controller as:
-```java
-    CANTalon frontLeftController = new CANTalon(1);
-```
-1. Create the drivetrain
-  1. Declare a field variable `RobotDrive driveTrain;` before the constructor.
-  1. Inside the constructor, create a new `RobotDrive` object:
+    ```java
+    private final CANTalon frontLeftController = new CANTalon(1);
+    ```
+1. Create the drivetrain:
+   1. Declare a field variable `RobotDrive drivetrain;` before the constructor.
+    ```java
+    private final RobotDrive drivetrain;
+    ```
+   1. Inside the constructor, create a new `RobotDrive` object:
+    ```java
+    public Drivetrain() {
+        super();
+        drivetrain = new RobotDrive(frontLeftController, rearLeftController,
+                frontRightController, rearRightController);
+    }
+    ```
+1. Create the `drive` method for performing arcade-style driving with a joystick:
+    ```java
+    public void drive(Joystick stick) {
+        drivetrain.arcadeDrive(stick);
+    }
+    ```
