@@ -8,7 +8,7 @@ The robot is assumed to be built with either a basic 2-motor or 4-motor drive, a
 1. [Review the project](#review-the-project)
 1. [Create a drivetrain subsystem](#create-a-drivetrain-subsystem)
 1. [Create a joystick drive command](#create-a-joystick-drive-command)
-1. Add a joystick to the operator interface
+1. [Add a joystick to the operator interface[)#add-a-joystick-to-the-operator-interface)
 1. Set the default command for the drivetrain subsystem
 1. Using the robot map
 1. Logging information to the SmartDashboard
@@ -107,7 +107,7 @@ For the first step, we will create a subsystem for the drivetrain.
                                              // which decreases sensitivity for small movements of the joystick
     }
     ```
-1. Be sure to save the file before moving on to the next step.
+1. Be sure to save the file before moving on to the next section.
 
 ### Create a joystick drive command
 Now that we have a drivetrain subsystem, we will create a command to control the drivetrain with a joystick.
@@ -133,6 +133,12 @@ Now that we have a drivetrain subsystem, we will create a command to control the
 1. Check that the constructor has a line `requires(Robot.drivetrain);`, which declares that this command
    requires the use of the drivetrain subsystem.  If the line refers to `Robot.exampleSubsystem`, then
    change it to `Robot.drivetrain`.
+    ```java
+    public DriveWithJoystick() {
+        // Use requires() here to declare subsystem dependencies
+        requires(Robot.drivetrain);
+    }
+    ```
 1. This command is quite simple, and we just need to call the drivetrain `drive` method in the `execute` method:
     ```java
     // Called repeatedly when this Command is scheduled to run
@@ -142,5 +148,24 @@ Now that we have a drivetrain subsystem, we will create a command to control the
     }
     ```
     This will temporarily cause an error in the `DriveWithJoystick` class that we will fix in the next section.
-1. Be sure to save the file before moving on to the next step.
+1. Be sure to save the file before moving on to the next section.
 
+### Add a joystick to the operator interface
+In this section, we will add a joystick to the operator interface class and define a method for other classes to
+access the joystick.  This will fix the error in the `DriveWithJoystick` class in the previous section.
+
+1. Open up the `OI` class for editing.
+1. Declare a joystick field variable.  The integer value provided to the Joystick constructor should be set to
+   the USB port number that the joystick is plugged in to your computer.  The *DriverStation* program can show
+   the USB ports on the USB screen.  For now, just set it to `0` if you do not know the value.  It can be changed
+   later.
+    ```java
+    private Joystick joystick = new Joystick(0);
+    ```
+1. Next, create an accessor method for the joystick; otherwise known as a getter method:
+    ```java
+    public Joystick getJoystick() {
+        return joystick;
+    }
+    ```
+1. Be sure to save the file before moving on to the next section.
