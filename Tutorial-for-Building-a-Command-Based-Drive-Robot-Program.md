@@ -6,6 +6,16 @@ The robot is assumed to be built with either a basic 2-motor or 4-motor drive, a
 1. [Prerequisites](#prerequisites)
 1. [Create a project](#create-a-project)
 1. [Review the project](#review-the-project)
+1. Create a drivetrain subsystem
+1. Create a joystick drive command
+1. Add a joystick to the operator interface
+1. Set the default command for the drivetrain subsystem
+1. Using the robot map
+1. Logging information to the SmartDashboard
+1. Adding an autonomous command
+1. Using encoders to measure distance and speed
+1. Detecting distance to objects with ultrasonic sensors
+1. Using gyros for angular motion
 
 ### Prerequisites
 To work through this tutorial, you must have set up your environment for developing
