@@ -2,6 +2,11 @@ This tutorial describes how to build a basic program to drive a robot, using the
 
 The robot is assumed to be built with either a basic 2-motor or 4-motor drive, and uses a single joystick for arcade-style driving.
 
+### Table of Contents
+1. [Prerequisites](#prerequisites)
+1. [Create a project](#create-a-project)
+1. [Review the project](#review-the-project)
+
 ### Prerequisites
 To work through this tutorial, you must have set up your environment for developing
 FIRST FRC robotics programs.  See
