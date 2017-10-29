@@ -6,7 +6,7 @@ The robot is assumed to be built with either a basic 2-motor or 4-motor drive, a
 1. [Prerequisites](#prerequisites)
 1. [Create a project](#create-a-project)
 1. [Review the project](#review-the-project)
-1. Create a drivetrain subsystem
+1. [Create a drivetrain subsystem](#create-a-drivetrain-subsystem)
 1. Create a joystick drive command
 1. Add a joystick to the operator interface
 1. Set the default command for the drivetrain subsystem
@@ -38,6 +38,7 @@ Once complete, the new project will be created and available in the Package Expl
 
 ### Review the project
 Under the *src* folder in the project, you should see the following Java packages and classes.  Note that all the examples assume your team number is 3335.  The team package name will change according to your FRC team number.
+
 * **org.usfirst.frc.team3335.robot**
   * **OI.java** - operator interface to bind joystick controls to commands that control the robot
   * **Robot.java** - main class for the robot; every robot has one of these
@@ -46,3 +47,45 @@ Under the *src* folder in the project, you should see the following Java package
   * **ExampleCommand.java** - example command class; initial version does not do anything
 * **org.usfirst.frc.team3335.robot.subsystems**
   * **ExampleSubsystem.java** - example subsystem class; initial version does not control any hardware
+
+### Create a drivetrain subsystem
+For the first step, we will create a subsystem for the drivetrain.
+
+1. To start off, we will rename `ExampleSubsystem` to `Drivetrain`.
+  1. Right-click on **ExampleSubsystem.java**, select *Refactor*, then *Rename...*.
+  1. In the dialog, change `ExampleSubsystem` to `Drivetrain`.
+  1. Click **Next>** to review the changes, then **Finish** to complete the refactoring.
+1. Open up the `Drivetrain` class for editing.
+1. First, create the constructor after the class declaration:
+```java
+    public class Drivetrain extends Subsystem {
+        // Put methods for controlling this subsystem
+        // here. Call these from Commands.
+
+        public Drivetrain() {
+            super();
+        }
+```
+1. Define two or four motor controllers for the drivetrain, depending on your robot.  Here, we assume Talon
+   motor controllers connected via PWM.  These are field variables that should be defined on the lines above
+   the constructor.
+   * For two motor controllers:
+```java
+    Talon leftController = new Talon(1);
+    Talon rightController = new Talon(2);
+```
+   * For four motor controllers:
+```java
+    Talon frontLeftController = new Talon(1);
+    Talon rearLeftController = new Talon(2);
+    Talon frontRightController = new Talon(3);
+    Talon rearRightController = new Talon(4);
+```
+   * If the Talon motor controllers are connected via the CAN bus instead of PWM, instead define each motor
+      controller as:
+```java
+    CANTalon frontLeftController = new CANTalon(1);
+```
+1. Create the drivetrain
+  1. Declare a field variable `RobotDrive driveTrain;` before the constructor.
+  1. Inside the constructor, create a new `RobotDrive` object:
